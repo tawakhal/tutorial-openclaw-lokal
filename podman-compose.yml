@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  openclaw:
+    image: ghcr.io/openclaw/openclaw:latest
+    container_name: openclaw
+    restart: unless-stopped
+    user: "${USER_UID}:${USER_GID}"
+    ports:
+      - "0.0.0.0:${OPENCLAW_PORT:-18789}:18789"
+    environment:
+      - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN}
+      - OPENCLAW_MODEL_PROVIDER=${OPENCLAW_MODEL_PROVIDER}
+      - OPENCLAW_MODEL_API_KEY=${OPENCLAW_MODEL_API_KEY}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - OPENCLAW_GATEWAY_PORT=18789
+      - OPENCLAW_GATEWAY_HOST=0.0.0.0
+      - NODE_ENV=${NODE_ENV:-production}
+    secrets:
+      - gateway_token
+      - model_api_key
+    volumes:
+      - ./data:/home/node/.openclaw:Z
+      - ./openclaw.json:/home/node/.openclaw/openclaw.json:Z
+    networks:
+      - openclaw_net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:18789/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  openclaw_net:
+    driver: bridge
+
+secrets:
+  gateway_token:
+    external: true
+  model_api_key:
+    external: true

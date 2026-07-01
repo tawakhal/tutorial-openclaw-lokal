@@ -1,0 +1,10 @@
+Telegram User
+   │
+   ▼
+OpenClaw Gateway (127.0.0.1:18789)
+   │
+   ▼
+Model Provider API
+
+Podman Network: internal only
+Host publish: loopback only

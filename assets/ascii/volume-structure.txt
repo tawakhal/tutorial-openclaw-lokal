@@ -1,0 +1,12 @@
+Repository Root
+│
+├── .env
+├── podman-compose.yml
+├── data/
+│   └── .gitkeep
+│
+└── Container Mount
+    └── /home/node/.openclaw
+
+OpenClaw creates files inside ./data on first run.
+Ownership should match host UID/GID.

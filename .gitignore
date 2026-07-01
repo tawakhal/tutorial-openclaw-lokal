@@ -1,0 +1,30 @@
+# Environment
+.env
+
+# Data directory contents (OpenClaw populates this)
+data/*
+
+# Keep directory structure
+!data/.gitkeep
+
+# Backups
+backup-*.tar.gz
+
+# Logs
+*.log
+
+# System files
+.DS_Store
+__pycache__/
+*.pyc
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+tmp/
+temp/
